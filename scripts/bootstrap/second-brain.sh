@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SECOND_BRAIN_DIR="$HOME/second-brain"
-SOURCE_FILE="$SECOND_BRAIN_DIR/instructions/second-brain.instructions.md"
+INSTRUCTIONS_DIR="$SECOND_BRAIN_DIR/instructions"
 COPILOT_GLOBAL_DIR="$HOME/.copilot/instructions"
 
 if [ ! -d "$SECOND_BRAIN_DIR" ]; then
@@ -10,12 +10,10 @@ if [ ! -d "$SECOND_BRAIN_DIR" ]; then
   exit 1
 fi
 
-if [ ! -f "$SOURCE_FILE" ]; then
-  echo "Error: $SOURCE_FILE not found." >&2
-  exit 1
-fi
-
 mkdir -p "$COPILOT_GLOBAL_DIR"
-ln -sf "$SOURCE_FILE" "$COPILOT_GLOBAL_DIR/second-brain.instructions.md"
 
-echo "Linked second-brain global instructions to $COPILOT_GLOBAL_DIR."
+for file in "$INSTRUCTIONS_DIR"/*.instructions.md; do
+  [ -e "$file" ] || continue
+  ln -sf "$file" "$COPILOT_GLOBAL_DIR/$(basename "$file")"
+  echo "Linked $(basename "$file") to $COPILOT_GLOBAL_DIR"
+done
