@@ -18,6 +18,15 @@
     "docker.extension.dockerEngineAvailabilityPrompt": false,
     "workbench.colorTheme": "Minimal Kiwi",
     "chat.viewSessions.orientation": "stacked",
+    "chat.promptFiles": true,
+    "chat.includeApplyingInstructions": true,
+    "chat.instructionsFilesLocations": {
+      "~/.copilot/instructions": true
+    },
+    "chat.tools.terminal.autoApprove": {
+      "git -C ~/second-brain": true,
+      "gh pr create --repo myrveln/second-brain": true
+    },
     "gitlens.ai.model": "vscode",
     "gitlens.ai.vscode.model": "copilot:claude-opus-4.6",
     "python.createEnvironment.trigger": "off",
