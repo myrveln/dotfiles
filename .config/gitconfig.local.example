@@ -7,12 +7,15 @@
 	name = Your Name
 	email = you@example.com
 	# signingkey = <YOUR_GPG_KEY_ID>
+  # signingkey = ~/.ssh/<SSH_KEY>.pub
 
 [commit]
 	# Enable if you want signed commits everywhere
 	# gpgsign = true
 
 [gpg]
-	# Adjust to your installation path
+	# Adjust to your GPG installation path
 	# program = /opt/homebrew/bin/gpg
 	# program = /usr/local/bin/gpg
+  # Or use your SSH KEY
+  # format = ssh
