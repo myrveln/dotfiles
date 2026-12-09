@@ -7,16 +7,17 @@ git pull origin master --quiet
 
 function Execute() {
     rsync --exclude ".git/" \
-	  --exclude ".gitignore" \
+      --exclude ".config/vscode/" \
       --exclude ".github/" \
+      --exclude "scripts/" \
 	  --exclude ".DS_Store" \
-	  --exclude "Brewfile" \
-	  --exclude "README.md" \
+	  --exclude ".gitignore" \
 	  --exclude "bootstrap.sh" \
 	  --exclude "brew.sh" \
+	  --exclude "Brewfile" \
 	  --exclude "macos.sh" \
-      --exclude "scripts/" \
-      --exclude ".config/vscode/" \
+	  --exclude "README.md" \
+	  --exclude "renovate.json" \
       -avh . ~
 
     shopt -s nullglob
