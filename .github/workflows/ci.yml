@@ -9,10 +9,9 @@ on:
 jobs:
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-
+      - uses: actions/checkout@v6.1.0
       - name: Bash syntax check
         run: |
           find . \
@@ -22,21 +21,20 @@ jobs:
           | xargs -I{} bash -n {}
 
       - name: ShellCheck
-        uses: ludeeus/action-shellcheck@master
+        uses: ludeeus/action-shellcheck@2.0.0
         with:
           scandir: '.'
           additional_files: 'bin/cl bin/curltime .aliases .bash_profile .bashrc'
           severity: warning
 
       - name: EditorConfig
-        uses: editorconfig-checker/action-editorconfig-checker@main
+        uses: editorconfig-checker/action-editorconfig-checker@v3.0.0
 
   brewfile:
     name: Brewfile syntax
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-
+      - uses: actions/checkout@v6.1.0
       - name: Validate Brewfile syntax
         # Stub the Homebrew DSL methods so we can validate Ruby syntax and
         # catch obvious typos (invalid formula names, bad tap strings, etc.)
