@@ -5,6 +5,8 @@
     "helpers:pinGitHubActionDigests",
     ":semanticCommitTypeAll(chore)"
   ],
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Dependency Dashboard",
   "schedule": [
     "before 6am on Monday"
   ],
