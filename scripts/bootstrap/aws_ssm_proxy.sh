@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/common.sh"
 
 # renovate: datasource=github-releases depName=qoomon/aws-ssm-ssh-proxy-command
-aws_ssm_proxy_version="v1.2.1"
+aws_ssm_proxy_version="v1.2.2"
 aws_ssm_proxy_url="https://raw.githubusercontent.com/qoomon/aws-ssm-ssh-proxy-command/refs/tags/${aws_ssm_proxy_version}/aws-ssm-ssh-proxy-command.sh"
 aws_ssm_proxy_dir="${HOME}/.ssh/aws-ssm-ssh-proxy-command"
 aws_ssm_proxy_path="${aws_ssm_proxy_dir}/aws-ssm-ssh-proxy-command.sh"
