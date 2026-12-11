@@ -49,7 +49,9 @@ while IFS= read -r check; do
     [[ "${check}" == "check_for_non_prefixed_coreutils" ]] && continue
     doctor_checks+=("${check}")
 done < <(brew doctor --list-checks)
-brew doctor "${doctor_checks[@]}"
+if ! brew doctor "${doctor_checks[@]}"; then
+    echo "Warning: brew doctor reported issues; continuing with package upgrades." >&2
+fi
 
 # Upgrade any already-installed formulae.
 brew upgrade --formula --yes
