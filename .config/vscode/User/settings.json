@@ -1,41 +1,36 @@
 {
-    "update.showReleaseNotes": false,
-    "terminal.integrated.scrollback": 4000,
-    "terminal.integrated.fontFamily": "Monaco",
-    "terminal.integrated.fontSize": 12,
-    "terminal.integrated.cursorStyle": "block",
-    "terminal.integrated.cursorBlinking": false,
-    "workbench.settings.applyToAllProfiles": [
-        "terminal.integrated.scrollback",
-        "terminal.integrated.shellIntegration.history",
-        "files.trimTrailingWhitespace"
-    ],
-    "terminal.integrated.shellIntegration.history": 0,
+    // =========================================================================
+    // Editor & Files
+    // =========================================================================
     "files.insertFinalNewline": true,
     "files.trimTrailingWhitespace": true,
-    "redhat.telemetry.enabled": false,
-    "github.copilot.nextEditSuggestions.enabled": true,
-    "docker.extension.dockerEngineAvailabilityPrompt": false,
+
+    // =========================================================================
+    // Workbench, Theme & Updates
+    // =========================================================================
+    "update.showReleaseNotes": false,
     "workbench.colorTheme": "Minimal Kiwi",
-    "chat.viewSessions.orientation": "stacked",
-    "chat.promptFiles": true,
-    "chat.includeApplyingInstructions": true,
-    "chat.instructionsFilesLocations": {
-      "~/.copilot/instructions": true
-    },
-    "chat.tools.terminal.autoApprove": {
-      "git -C ~/second-brain": true,
-      "gh pr create --repo myrveln/second-brain": true
-    },
-    "gitlens.ai.model": "vscode",
-    "gitlens.ai.vscode.model": "copilot:claude-opus-4.6",
-    "python.createEnvironment.trigger": "off",
+    "workbench.settings.applyToAllProfiles": [
+        "files.trimTrailingWhitespace",
+        "terminal.integrated.scrollback",
+        "terminal.integrated.shellIntegration.history"
+    ],
+
+    // =========================================================================
+    // Terminal
+    // =========================================================================
+    "terminal.integrated.cursorBlinking": false,
+    "terminal.integrated.cursorStyle": "block",
+    "terminal.integrated.fontFamily": "Monaco",
+    "terminal.integrated.fontSize": 12,
+    "terminal.integrated.scrollback": 4000,
+    "terminal.integrated.shellIntegration.history": 0,
     "workbench.colorCustomizations": {
         "terminal.background": "#282A36",
         "terminal.foreground": "#F8F8F2",
+        "terminal.selectionBackground": "#44475A80",
         "terminalCursor.background": "#F8F8F2",
         "terminalCursor.foreground": "#F8F8F2",
-        "terminal.selectionBackground": "#44475A80",
         "terminal.ansiBlack": "#21222C",
         "terminal.ansiRed": "#FF5555",
         "terminal.ansiGreen": "#50FA7B",
@@ -52,5 +47,36 @@
         "terminal.ansiBrightMagenta": "#FF92DF",
         "terminal.ansiBrightCyan": "#A4FFFF",
         "terminal.ansiBrightWhite": "#FFFFFF"
+    },
+
+    // =========================================================================
+    // Chat, Copilot & AI
+    // =========================================================================
+    "chat.includeApplyingInstructions": true,
+    "chat.promptFiles": true,
+    "chat.tools.terminal.autoApprove": {
+        "gh pr create --repo myrveln/second-brain": true,
+        "git -C ~/second-brain": true
+    },
+    "chat.viewSessions.orientation": "stacked",
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:claude-opus-4.6",
+
+    // =========================================================================
+    // Extensions & Languages
+    // =========================================================================
+    "docker.extension.dockerEngineAvailabilityPrompt": false,
+    "python.createEnvironment.trigger": "off",
+    "redhat.telemetry.enabled": false,
+    "[terraform]": {
+        "editor.defaultFormatter": "hashicorp.terraform",
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file"
+    },
+    "[terraform-vars]": {
+        "editor.defaultFormatter": "hashicorp.terraform",
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file"
     }
 }

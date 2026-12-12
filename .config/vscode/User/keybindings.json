@@ -1,1 +1,68 @@
-[]
+[
+    // =========================================================================
+    // Terminal & Layout Toggles
+    // =========================================================================
+    {
+        "key": "ctrl+`",
+        "command": "workbench.action.terminal.toggleTerminal"
+    },
+    {
+        "key": "cmd+k cmd+m",
+        "command": "workbench.action.toggleMaximizedPanel",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "cmd+k cmd+z",
+        "command": "workbench.action.toggleZenMode"
+    },
+
+    // =========================================================================
+    // Keyboard-Only Explorer & File Management
+    // =========================================================================
+    {
+        "key": "cmd+n",
+        "command": "explorer.newFile",
+        "when": "explorerViewletFocus"
+    },
+    {
+        "key": "cmd+shift+n",
+        "command": "explorer.newFolder",
+        "when": "explorerViewletFocus"
+    },
+    {
+        "key": "cmd+shift+e",
+        "command": "workbench.files.action.focusFilesExplorer",
+        "when": "!explorerViewletFocus"
+    },
+
+    // =========================================================================
+    // Editor & Code Navigation
+    // =========================================================================
+    {
+        "key": "alt+z",
+        "command": "editor.action.toggleWordWrap"
+    },
+    {
+        "key": "cmd+k cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "editorFocus"
+    },
+    {
+        "key": "cmd+shift+r",
+        "command": "editor.action.refactor",
+        "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
+    },
+
+    // =========================================================================
+    // Copilot & Chat Quick Actions
+    // =========================================================================
+    {
+        "key": "cmd+shift+i",
+        "command": "workbench.action.chat.open"
+    },
+    {
+        "key": "cmd+k cmd+i",
+        "command": "inlineChat.start",
+        "when": "editorFocus && !editorReadonly"
+    }
+]
