@@ -1,6 +1,5 @@
 # Homebrew bundle (run: brew bundle)
 tap "hashicorp/tap"
-tap "terraform-docs/tap"
 
 # Shell + basics
 brew "bash"
@@ -32,6 +31,8 @@ brew "node"
 brew "cfn-lint"
 brew "tfsec"
 brew "eksctl"
+brew "flux"
+brew "hcledit"
 brew "helm"
 brew "k9s"
 brew "kubectx"
@@ -43,7 +44,7 @@ brew "granted"
 
 # Tapped formulae
 brew "hashicorp/tap/terraform"
-brew "terraform-docs/tap/terraform-docs"
+brew "terraform-docs"
 
 # Casks
 cask "zen"
