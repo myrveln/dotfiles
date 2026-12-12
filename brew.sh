@@ -43,10 +43,14 @@ ensure_homebrew
 # Make sure we’re using the latest Homebrew.
 brew update
 
-# Display any warnings from `brew doctor` (skip non-prefixed coreutils check)
+# Display any warnings from `brew doctor` (skip non-prefixed coreutils & duplicate tap formulae)
 doctor_checks=()
 while IFS= read -r check; do
-    [[ "${check}" == "check_for_non_prefixed_coreutils" ]] && continue
+    case "${check}" in
+        check_for_non_prefixed_coreutils|check_for_duplicate_formulae)
+            continue
+            ;;
+    esac
     doctor_checks+=("${check}")
 done < <(brew doctor --list-checks)
 if ! brew doctor "${doctor_checks[@]}"; then
@@ -69,8 +73,8 @@ else
     export HOMEBREW_NO_REQUIRE_TAP_TRUST="1"
 fi
 
-# Install packages/casks/taps from Brewfile.
-brew bundle --file "${SCRIPT_DIR}/Brewfile"
+# Install packages/casks/taps from Brewfile without re-running extension upgrades every time.
+brew bundle --no-upgrade --file "${SCRIPT_DIR}/Brewfile"
 
 # Switch to using brew-installed bash as default shell
 if ! fgrep -q "${BREW_PREFIX}/bin/bash" /etc/shells; then
