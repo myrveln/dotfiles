@@ -7,10 +7,6 @@ brew "bash"
 brew "bash-completion@2"
 brew "coreutils"
 
-# GPG
-brew "gnupg"
-brew "pinentry-mac"
-
 # Editors/tools
 brew "cask"
 brew "emacs"

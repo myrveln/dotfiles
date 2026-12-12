@@ -78,22 +78,5 @@ if ! fgrep -q "${BREW_PREFIX}/bin/bash" /etc/shells; then
     chsh -s "${BREW_PREFIX}/bin/bash"
 fi
 
-# Configure GnuPG pinentry (Brewfile installs gnupg + pinentry-mac).
-GPG_DIR="${HOME}/.gnupg"
-GPG_AGENT_CONF="${GPG_DIR}/gpg-agent.conf"
-PINENTRY_LINE="pinentry-program ${BREW_PREFIX}/bin/pinentry-mac"
-
-# Only initialize if directory doesn't exist or config is incomplete
-if [[ ! -d "${GPG_DIR}" ]] || [[ ! -f "${GPG_AGENT_CONF}" ]] || ! grep -q "^${PINENTRY_LINE}$" "${GPG_AGENT_CONF}"; then
-    mkdir -p "${GPG_DIR}"
-    chmod 700 "${GPG_DIR}"
-    touch "${GPG_AGENT_CONF}"
-
-    if ! grep -q "^${PINENTRY_LINE}$" "${GPG_AGENT_CONF}"; then
-        echo "${PINENTRY_LINE}" >> "${GPG_AGENT_CONF}"
-        killall gpg-agent 2>/dev/null || true
-    fi
-fi
-
 # Remove outdated versions from the cellar.
 brew cleanup
