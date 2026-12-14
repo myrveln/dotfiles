@@ -38,7 +38,7 @@ alias flush="dscacheutil -flushcache && killall -HUP mDNSResponder"
 alias urlencode='python3 -c "import sys, urllib.parse as ul; print(ul.quote_plus(sys.argv[1]))"'
 
 # whois.io query alias
-vem() { curl -s "https://ipwhois.app/json/$1" | jq; }
+vem() { curl -s "https://ipwho.is/$1" | jq; }
 
 # DNS lookup with short output
 alias digs='dig +short'

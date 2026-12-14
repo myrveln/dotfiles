@@ -59,10 +59,6 @@ unset SSH_COMPLETION_FILES
 export HISTIGNORE="&:ls:[bf]g:exit"
 export HISTCONTROL="ignoredups"
 
-# Enable TTY for gpg commit sign
-GPG_TTY=$(tty)
-export GPG_TTY
-
 # Skip suffixes in tab completion
 export FIGNORE=".o:~"
 export HOSTFILE=~/.hosts
@@ -84,9 +80,6 @@ export SCREENRC=${HOME}/.screenrc
 # Silence default shell in macOS
 export BASH_SILENCE_DEPRECATION_WARNING=1
 
-# Disable SAM CLI telemetry collection
-export SAM_CLI_TELEMETRY=0
-
 # Terminal colours (after installing GNU coreutils)
 NM="\[\033[0;38m\]"      #means no background and white lines
 HI="\[\033[0;37m\]"      #change this for letter colors
@@ -104,4 +97,5 @@ unset GENERIC_FILE
 # Prompt
 export PS1="${NM}[ ${HI}\u ${HII}${DOTFILES_PROMPT_HOST:-\\h} ${SI}\w${NM} ] ${IN}" # hostname override via DOTFILES_PROMPT_HOST
 
+# Locale settings
 export LC_ALL=en_GB.UTF-8
