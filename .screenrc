@@ -1,0 +1,10 @@
+defshell -bash
+
+startup_message off
+truecolor on
+
+# Backtick ID 1: updates every 10s, calculates elapsed time of the current screen session
+backtick 1 10 10 sh -c 'ps -o etime= -p "$PPID" | tr -d " "'
+
+hardstatus alwayslastline
+hardstatus string '%{2;0}[ screen@%H ] %{7;0}%-Lw%{+b 10;0}[%n %t]%{-}%{7;0}%+Lw %= %{7;0}up %1` %{2;0}| %{14;0}%c'
