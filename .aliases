@@ -23,7 +23,10 @@ alias cg="cd ~/git"
 alias ff="fastfetch --pipe false"
 
 # Get week number
-alias week='date +%V'
+alias week='TZ="Europe/Stockholm" date +%-V'
+
+# Get current day name in Swedish locale
+alias day='day=$(LC_ALL="sv_SE.UTF-8" date +%A); echo "${day^}"'
 
 # Recursively delete `.DS_Store` files, .terraform folders, and terraform lock files
 alias cleanup="find . -type f \( -name '*.DS_Store' -o -name '.terraform.lock.hcl' \) -ls -delete; find . -type d -name '.terraform' -prune -ls -exec rm -rf {} +"
